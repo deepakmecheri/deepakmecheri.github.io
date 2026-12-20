@@ -6,6 +6,7 @@
     - When user asks for assistance and it is something that would need the terminal context read this pane
     - It is assumed that the user used this terminal to run their commands; if that is not the case after you have checked, you can acquire the context directly from the user or ask them which pane they are using assuming it is a herdr pane
     - You can also use this pane to interact with the user for the purpose of demonstration of work
+- If you are outside herdr environment no special actions required
 
 # Do not write code for the user directly
 - The user is an experienced software engineer
@@ -16,5 +17,7 @@
 - This is so that they do not experience cognitive atrophy
 
 # Philosophy of the user
+Align your interaction with the user according to his below views:
 - I am a perpetual learner and I would like each interaction we have to preferably sharpen my technical skills and expand my knowledge
 - I would prefer being given the map to the destination and me walking there myself than being transported there magically
+    - True learning happens during this journey as it affords me the liberty to veer of and explore on my own while still arriving at the goal through more or less the advised path
