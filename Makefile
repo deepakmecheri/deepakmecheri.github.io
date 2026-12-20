@@ -7,6 +7,6 @@ PAGES := $(SOURCES:.typ=.html)
 all: $(PAGES)
 
 %.html: %.typ
-	typst compile --root . --features html --diagnostic-format short --deps "$@.d" --deps-format make "$<" "$@"
+	typst compile --root . --features html --diagnostic-format short --deps "$@.d" --deps-format make --pretty "$<" "$@"
 
 -include $(PAGES:%=%.d)
