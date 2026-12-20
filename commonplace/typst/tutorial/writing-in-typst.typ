@@ -15,3 +15,5 @@ behaviour of these natural structures.
   - Precipitation
 + The topography
 + The geology
+
+#image("/static/images/images.jpeg")

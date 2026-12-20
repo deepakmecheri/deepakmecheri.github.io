@@ -1,17 +1,17 @@
-SOURCES := $(shell fd -e typ -E '_*.typ')
-# $(info SOURCES=$(SOURCES))
-PAGES := $(SOURCES:.typ=.html)
-# $(info PAGES=$(PAGES))
+SOURCES := $(shell fd -e typ -E '_*.typ' -E static)
+PAGES := $(SOURCES:%.typ=_site/%.html)
+DEPS := $(SOURCES:%.typ=_deps/%.d)
 
 .PHONY: all
 all: $(PAGES)
 
-%.html: %.typ
+_site/%.html: %.typ
+	mkdir -p "$(@D)" "$(dir _deps/$*.d)"
 	typst compile \
 		--root . \
 		--features html \
 		--diagnostic-format short \
-		--deps "$@.d" \
+		--deps "_deps/$*.d" \
 		--deps-format make \
 		--pretty \
 		--input "source=$<" \
@@ -19,6 +19,6 @@ all: $(PAGES)
 
 .PHONY: clean
 clean:
-	fd -t f '\.html(\.d)?$$' -X rm -f
+	rm -rf _site _deps
 
--include $(PAGES:%=%.d)
+-include $(DEPS)
