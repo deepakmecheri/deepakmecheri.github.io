@@ -1,6 +1,7 @@
+`typst`, `fd` and `uv` should be installed
 ```
-# compile
-typst compile --features html index.typ index.html
-# compile with live reload
-typst watch --features html index.typ index.html --open
+# build
+make
+# build with live reload
+make dev
 ```
