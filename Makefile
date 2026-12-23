@@ -13,7 +13,7 @@ $(SITEMAP): FORCE
 	mkdir -p "$(@D)"
 	printf '%s\n' $(sort $(PAGES:_site%=%)) > "$@.tmp"
 	if cmp -s "$@.tmp" "$@"; then \
-		rm "$@.tmp"; \
+		rm -f "$@.tmp"; \
 	else \
 		mv "$@.tmp" "$@"; \
 	fi
