@@ -23,4 +23,9 @@
   ]
 ]
 
+#html.elem("details", [
+  #html.elem("summary", [Show source code])
+  #html.elem("pre", html.elem("code", text(read(source))))
+])
+
 #include ("/" + source)
