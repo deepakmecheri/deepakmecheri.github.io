@@ -11,4 +11,4 @@ behaviour of these natural structures.
 + The topography
 + The geology
 
-#image("/static/images/images.jpeg")
+#image("../../../static/images/glacier.png", width: 70%)
